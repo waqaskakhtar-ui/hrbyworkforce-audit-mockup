@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HR Audit &amp; Compliance — Workforce Consultants</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0A2F6B;
+      --navy-deep: #062958;
+      --steel: #5B87B5;
+      --steel-light: #9BB6D3;
+      --footer-bg: #345B7C;
+      --pale-bg: #D0DAE5;
+      --pale-soft: #EBF0F6;
+      --orange: #E8702A;
+      --white: #FFFFFF;
+      --text-body: #1E3A5F;
+      --border-soft: #D6E0EB;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--navy);
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 64px));
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ==================== HEADER (OG WHITE BAR) ==================== */
+    .site-header {
+      position: relative;
+      z-index: 200;
+      height: 88px;
+      background: var(--white);
+      border-bottom: 1px solid #E8EEF5;
+      display: flex;
+      align-items: center;
+    }
+
+    .header-inner {
+      width: min(1220px, calc(100% - 48px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      position: relative;
+    }
+
+    .nav-item {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-link {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.9px;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      padding: 10px 2px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      border-bottom: 2px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+    }
+
+    .nav-link:hover,
+    .nav-item.is-open .nav-link,
+    .nav-link.is-current {
+      color: var(--navy);
+      border-bottom-color: var(--orange);
+    }
+
+    .nav-chevron {
+      width: 8px;
+      height: 5px;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-item.is-open .nav-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Interactive Services Dropdown */
+    .services-dropdown {
+      position: absolute;
+      top: 44px;
+      left: 0;
+      width: 286px;
+      background: var(--white);
+      border: 1px solid #D5DFEA;
+      box-shadow: 0 20px 44px rgba(6, 41, 88, 0.16);
+      z-index: 300;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+    }
+
+    .nav-item.is-open .services-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-list {
+      list-style: none;
+    }
+
+    .dropdown-item {
+      border-bottom: 1px solid #E3EAF2;
+    }
+
+    .dropdown-item:last-child {
+      border-bottom: none;
+    }
+
+    .dropdown-item.section-break {
+      border-bottom: 2px solid #C8D5E3;
+    }
+
+    .dropdown-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9.5px 18px;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--navy);
+      text-decoration: none;
+      line-height: 1.35;
+      background: var(--white);
+      transition: background 0.15s ease, padding-left 0.15s ease;
+    }
+
+    .dropdown-link:hover {
+      background: #F4F7FA;
+      padding-left: 22px;
+    }
+
+    .dropdown-item.is-active .dropdown-link {
+      background: #EAF0F6;
+      font-weight: 700;
+      border-left: 3px solid var(--orange);
+      padding-left: 15px;
+    }
+
+    .active-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--orange);
+      flex-shrink: 0;
+    }
+
+    /* Header Right Buttons (OG style on white header) */
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .btn-phone {
+      background: var(--steel);
+      color: var(--white);
+      text-decoration: none;
+      padding: 7px 16px;
+      border-radius: 3px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      line-height: 1.2;
+      min-width: 140px;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .btn-phone:hover {
+      background: #4B76A4;
+      transform: translateY(-1px);
+    }
+
+    .btn-phone .phone-label {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 10px;
+      color: rgba(255, 255, 255, 0.94);
+    }
+
+    .btn-phone .phone-number {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      margin-top: 1px;
+    }
+
+    .btn-clients {
+      background: var(--white);
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      text-decoration: none;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      border-radius: 2px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-clients:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    /* ==================== OG DARK NAVY PAGE BANNER ==================== */
+    .page-banner {
+      position: relative;
+      background: var(--navy-deep);
+      height: 116px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .banner-network {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .net-drift {
+      animation: netDrift 18s ease-in-out infinite alternate;
+      transform-origin: center;
+    }
+
+    @keyframes netDrift {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-14px, 6px) scale(1.02); }
+    }
+
+    .net-pulse {
+      animation: nodePulse 4s ease-in-out infinite;
+    }
+
+    @keyframes nodePulse {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.9; }
+    }
+
+    .page-banner-title {
+      position: relative;
+      z-index: 2;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--white);
+      text-align: center;
+    }
+
+    /* ==================== SHARED TYPOGRAPHY & BUTTONS ==================== */
+    .orange-line {
+      width: 32px;
+      height: 3px;
+      background: var(--orange);
+      margin-bottom: 10px;
+    }
+
+    .lead-in {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--navy);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .lead-in.on-dark {
+      color: #D5E1EE;
+    }
+
+    .section-heading {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy);
+      letter-spacing: -0.2px;
+      line-height: 1.15;
+    }
+
+    .section-heading.on-dark {
+      color: var(--white);
+    }
+
+    .btn-navy, .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 13px 28px;
+      border-radius: 2px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: var(--white);
+    }
+
+    .btn-navy:hover {
+      background: #072352;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(10, 47, 107, 0.22);
+    }
+
+    .btn-white {
+      background: var(--white);
+      color: var(--navy);
+    }
+
+    .btn-white:hover {
+      background: #F0F5FA;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==================== SECTION 1: OG HERO + 3-PHOTO COLLAGE ==================== */
+    .hero-section {
+      background: var(--white);
+      padding: 58px 0 64px 0;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 470px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      margin-bottom: 18px;
+    }
+
+    .hero-p {
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    /* OG Circular Icon CTA */
+    .hero-cta-row {
+      margin-top: 24px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .icon-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      padding: 0;
+      group: true;
+    }
+
+    .icon-cta-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s ease, background 0.25s ease;
+      box-shadow: 0 6px 16px rgba(10, 47, 107, 0.2);
+    }
+
+    .icon-cta:hover .icon-cta-circle {
+      transform: scale(1.08);
+      background: var(--orange);
+    }
+
+    .icon-cta-text {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+      color: var(--navy);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 2px;
+      transition: border-color 0.2s ease;
+    }
+
+    .icon-cta:hover .icon-cta-text {
+      border-bottom-color: var(--orange);
+    }
+
+    /* OG Signature 3-Photo Collage */
+    .hero-collage {
+      position: relative;
+      width: 560px;
+      height: 430px;
+      margin-left: auto;
+    }
+
+    .collage-navy-block {
+      position: absolute;
+      left: 334px;
+      top: 240px;
+      width: 96px;
+      height: 96px;
+      background: var(--navy);
+      z-index: 1;
+    }
+
+    .collage-photo {
+      position: absolute;
+      overflow: hidden;
+      background: #E2EAF2;
+      box-shadow: 0 14px 32px rgba(6, 41, 88, 0.12);
+      transition: transform 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    .collage-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .collage-photo:hover img {
+      transform: scale(1.04);
+    }
+
+    /* Left rounded-bottom-left photo */
+    .collage-left {
+      left: 0;
+      top: 76px;
+      width: 240px;
+      height: 290px;
+      border-radius: 3px 3px 3px 96px;
+      z-index: 2;
+    }
+
+    /* Top-right main square photo */
+    .collage-top-right {
+      left: 256px;
+      top: 0;
+      width: 304px;
+      height: 264px;
+      border-radius: 3px;
+      z-index: 2;
+    }
+
+    .collage-top-right::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 54px;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.22);
+      pointer-events: none;
+    }
+
+    /* Bottom-right smaller photo */
+    .collage-bottom-right {
+      left: 256px;
+      top: 280px;
+      width: 176px;
+      height: 150px;
+      border-radius: 3px;
+      z-index: 3;
+    }
+
+    /* ==================== SECTION 2: DARK NAVY BAND — INTERACTIVE "WHAT WE REVIEW" ==================== */
+    .review-band {
+      position: relative;
+      background: var(--navy-deep);
+      padding: 64px 0;
+      overflow: hidden;
+    }
+
+    .band-bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.2;
+      filter: grayscale(40%);
+      pointer-events: none;
+    }
+
+    .band-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(6, 41, 88, 0.91) 0%, rgba(10, 47, 107, 0.84) 100%);
+      pointer-events: none;
+    }
+
+    .review-layout {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .band-icon {
+      width: 44px;
+      height: 44px;
+      margin-bottom: 14px;
+    }
+
+    .review-left .section-heading {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .review-left-text {
+      font-size: 14px;
+      line-height: 1.68;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 20px;
+    }
+
+    /* Live Inspector Box inside left column so everything stays compact on screen */
+    .inspector-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-left: 3px solid var(--orange);
+      border-radius: 2px 2px 2px 20px;
+      padding: 18px 20px;
+      color: var(--white);
+      transition: all 0.25s ease;
+    }
+
+    .inspector-kicker {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--steel-light);
+      margin-bottom: 6px;
+    }
+
+    .inspector-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--white);
+    }
+
+    .inspector-list {
+      list-style: none;
+      margin-bottom: 12px;
+    }
+
+    .inspector-list li {
+      font-size: 13px;
+      line-height: 1.55;
+      color: rgba(255, 255, 255, 0.9);
+      padding: 3px 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inspector-list li::before {
+      content: "›";
+      color: var(--orange);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .priority-btn {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 13px;
+      border-radius: 2px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .priority-btn.is-flagged,
+    .priority-btn:hover {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--white);
+    }
+
+    /* 8 Interactive Cards in 2x4 or 4x2 Compact Grid */
+    .review-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .review-item {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--navy);
+      padding: 16px 18px;
+      border-radius: 2px 2px 2px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      text-align: left;
+    }
+
+    .review-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    .review-item.is-selected {
+      border-color: var(--orange);
+      background: var(--white);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+    }
+
+    .review-item-icon {
+      width: 28px;
+      height: 28px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .review-item-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      letter-spacing: 0.3px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .flag-badge {
+      display: none;
+      font-size: 9px;
+      background: var(--orange);
+      color: var(--white);
+      padding: 1px 6px;
+      border-radius: 2px;
+      letter-spacing: 0.5px;
+    }
+
+    .review-item.is-flagged .flag-badge {
+      display: inline-block;
+    }
+
+    .review-item-desc {
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: #344F70;
+    }
+
+    /* ==================== SECTION 3: PALE BLUE-GRAY BAND — INTERACTIVE "WHAT HAPPENS AFTER THE AUDIT" ==================== */
+    .after-band {
+      background: var(--pale-bg);
+      padding: 66px 0;
+    }
+
+    .after-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .after-left .section-heading {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .after-left-desc {
+      font-size: 14px;
+      line-height: 1.68;
+      color: var(--text-body);
+      margin-bottom: 20px;
+    }
+
+    .step-detail-card {
+      background: var(--white);
+      padding: 20px 22px;
+      border-radius: 2px 2px 2px 24px;
+      border-top: 3px solid var(--navy);
+      box-shadow: 0 8px 24px rgba(10, 47, 107, 0.08);
+    }
+
+    .step-detail-tag {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--orange);
+      margin-bottom: 6px;
+    }
+
+    .step-detail-heading {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .step-detail-body {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: #344F70;
+    }
+
+    .steps-interactive-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .step-btn {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.65);
+      border: 1px solid #BDCAD8;
+      border-left: 4px solid transparent;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .step-btn:hover {
+      background: var(--white);
+      transform: translateX(4px);
+    }
+
+    .step-btn.is-active {
+      background: var(--white);
+      border-color: var(--navy);
+      border-left: 4px solid var(--orange);
+      box-shadow: 0 8px 22px rgba(10, 47, 107, 0.1);
+    }
+
+    .step-btn-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .step-num-pill {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--white);
+      background: var(--steel);
+      width: 28px;
+      height: 28px;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease;
+    }
+
+    .step-btn.is-active .step-num-pill {
+      background: var(--navy);
+    }
+
+    .step-btn-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .step-arrow {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--steel);
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .step-btn.is-active .step-arrow {
+      color: var(--orange);
+      transform: translateX(3px);
+    }
+
+    /* ==================== SECTION 4: WHITE BAND — INTERACTIVE QUICK RISK CHECK ==================== */
+    .risk-band {
+      background: var(--white);
+      padding: 64px 0;
+    }
+
+    .risk-layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 56px;
+      align-items: center;
+    }
+
+    .risk-left .section-heading {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .risk-left-desc {
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-body);
+      margin-bottom: 20px;
+    }
+
+    .readiness-meter-card {
+      background: var(--pale-soft);
+      border: 1px solid var(--border-soft);
+      border-radius: 2px 2px 2px 24px;
+      padding: 20px 22px;
+    }
+
+    .meter-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .meter-label {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--navy);
+    }
+
+    .meter-score {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .meter-track {
+      width: 100%;
+      height: 10px;
+      background: #D0DAE5;
+      border-radius: 2px;
+      overflow: hidden;
+      margin-bottom: 10px;
+    }
+
+    .meter-fill {
+      height: 100%;
+      width: 33%;
+      background: var(--orange);
+      transition: width 0.35s ease, background 0.35s ease;
+    }
+
+    .meter-status {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-body);
+      margin-bottom: 14px;
+    }
+
+    .risk-toggles-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .risk-toggle {
+      background: var(--white);
+      border: 1px solid #C8D5E3;
+      border-radius: 2px;
+      padding: 15px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .risk-toggle:hover {
+      border-color: var(--navy);
+      background: #F8FAFC;
+    }
+
+    .risk-toggle.is-checked {
+      background: #EEF4FA;
+      border-color: var(--navy);
+    }
+
+    .toggle-box {
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--steel);
+      border-radius: 2px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 800;
+      transition: all 0.15s ease;
+    }
+
+    .risk-toggle.is-checked .toggle-box {
+      background: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .toggle-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 3px;
+    }
+
+    .toggle-sub {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #466080;
+    }
+
+    /* ==================== SECTION 5: OG PALE BLUE-GRAY STATS & PACKAGES BAND ==================== */
+    .stats-band {
+      background: var(--pale-bg);
+      padding: 68px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 510px 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    /* Matching OG rounded photo + overlapping navy & steel-blue stat boxes */
+    .stats-visual {
+      position: relative;
+      width: 500px;
+      height: 410px;
+    }
+
+    .stats-photo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 248px;
+      height: 222px;
+      overflow: hidden;
+      border-radius: 3px 3px 3px 90px;
+      box-shadow: 0 14px 32px rgba(6, 41, 88, 0.14);
+    }
+
+    .stats-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .stat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      transition: transform 0.25s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-4px);
+    }
+
+    .stat-offerings {
+      position: absolute;
+      top: 26px;
+      left: 268px;
+      width: 204px;
+      height: 178px;
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 14px 30px rgba(6, 41, 88, 0.18);
+    }
+
+    .stat-clients {
+      position: absolute;
+      top: 226px;
+      left: 104px;
+      width: 164px;
+      height: 152px;
+      background: var(--steel);
+      color: var(--white);
+      box-shadow: 0 12px 26px rgba(6, 41, 88, 0.14);
+    }
+
+    .stat-touchpoints {
+      position: absolute;
+      top: 226px;
+      left: 288px;
+      width: 196px;
+      height: 178px;
+      background: var(--steel-light);
+      color: var(--navy);
+      box-shadow: 0 12px 26px rgba(6, 41, 88, 0.12);
+    }
+
+    .stat-num {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 38px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .stat-clients .stat-num {
+      font-size: 31px;
+    }
+
+    .stat-label {
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .stats-copy .section-heading {
+      font-size: 28px;
+      margin-bottom: 14px;
+    }
+
+    .stats-copy-p {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text-body);
+      margin-bottom: 20px;
+    }
+
+    .stats-checklist {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px 24px;
+      list-style: none;
+      margin-bottom: 28px;
+    }
+
+    .stats-checklist li {
+      font-size: 13.5px;
+      color: var(--text-body);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .stats-checklist li::before {
+      content: "◆";
+      color: var(--navy);
+      font-size: 9px;
+      flex-shrink: 0;
+    }
+
+    /* ==================== SECTION 6: CLOSING BAND & FOOTER (IDENTICAL TO OG) ==================== */
+    .closing-band {
+      position: relative;
+      background: var(--navy-deep);
+      padding: 66px 0 76px 0;
+      text-align: center;
+    }
+
+    .closing-net-clip {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .closing-content {
+      position: relative;
+      z-index: 3;
+    }
+
+    .closing-band .section-heading {
+      font-size: 30px;
+      margin-bottom: 6px;
+    }
+
+    .closing-cta-wrap {
+      position: relative;
+      z-index: 10;
+      margin-top: 24px;
+      margin-bottom: -98px;
+    }
+
+    .closing-cta-btn {
+      box-shadow: 0 10px 26px rgba(6, 41, 88, 0.25);
+    }
+
+    .site-footer {
+      background: var(--footer-bg);
+      color: var(--white);
+      padding: 82px 0 40px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1fr 240px 1fr;
+      align-items: center;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+
+    .footer-col-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .footer-list {
+      list-style: none;
+    }
+
+    .footer-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.65;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 8px;
+    }
+
+    .footer-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .footer-logo-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .footer-location {
+      justify-self: end;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.8);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      padding-top: 22px;
+    }
+
+    /* ==================== CONSULTATION MODAL ==================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 41, 88, 0.62);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+      padding: 24px;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .modal-card {
+      background: var(--white);
+      width: min(520px, 100%);
+      border-radius: 3px 3px 3px 36px;
+      padding: 34px 36px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+      position: relative;
+      transform: translateY(14px);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-backdrop.is-open .modal-card {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      background: none;
+      border: none;
+      font-size: 22px;
+      color: var(--navy);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-title {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .modal-sub {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--text-body);
+      margin-bottom: 18px;
+    }
+
+    .modal-field {
+      margin-bottom: 12px;
+    }
+
+    .modal-field label {
+      display: block;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--navy);
+      margin-bottom: 5px;
+    }
+
+    .modal-field input,
+    .modal-field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #C6D3E1;
+      border-radius: 2px;
+      font-family: 'Lora', Georgia, serif;
+      font-size: 13.5px;
+      color: var(--navy);
+    }
+
+    .modal-summary {
+      background: var(--pale-soft);
+      padding: 10px 14px;
+      border-left: 3px solid var(--orange);
+      font-size: 12.5px;
+      color: var(--navy);
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    .modal-success {
+      display: none;
+      text-align: center;
+      padding: 20px 0;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .net-drift, .net-pulse { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER (OG white header bar) -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#" class="brand-logo" aria-label="WC Workforce Consultants">
+        <svg width="132" height="54" viewBox="0 0 132 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="66" y="29" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="31" letter-spacing="-2" fill="#0A2F6B">WC</text>
+          <text x="66" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="10.5" letter-spacing="2.2" fill="#0A2F6B">WORKFORCE</text>
+          <text x="66" y="51" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="500" font-size="7.5" letter-spacing="2.3" fill="#5B7699">CONSULTANTS</text>
+        </svg>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <div class="nav-item"><a href="#" class="nav-link">HOME</a></div>
+        <div class="nav-item"><a href="#" class="nav-link">ABOUT</a></div>
+        <div class="nav-item" id="servicesNavItem">
+          <button type="button" class="nav-link is-current" id="servicesToggle" aria-expanded="false" aria-haspopup="true">
+            SERVICES
+            <svg class="nav-chevron" viewBox="0 0 8 5" fill="none">
+              <path d="M1 1L4 4L7 1" stroke="#0A2F6B" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <div class="services-dropdown" role="menu" aria-label="Services Menu">
+            <ul class="dropdown-list">
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Core</a></li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Compliance</a></li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Talent</a></li>
+              <li class="dropdown-item section-break"><a href="#" class="dropdown-link">Development</a></li>
+              <li class="dropdown-item is-active">
+                <a href="#" class="dropdown-link">
+                  <span>HR Audit &amp; Compliance</span>
+                  <span class="active-dot" aria-hidden="true"></span>
+                </a>
+              </li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Managed Services</a></li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Organization Development</a></li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Company Growth</a></li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Supervisor Academy</a></li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Employee Relations &amp; Investigations</a></li>
+              <li class="dropdown-item"><a href="#" class="dropdown-link">Spanish Services</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="nav-item"><a href="#" class="nav-link">HOT TOPICS</a></div>
+        <div class="nav-item"><a href="#" class="nav-link">ACADEMY</a></div>
+        <div class="nav-item"><a href="#" class="nav-link">CONTACT</a></div>
+        <div class="nav-item"><a href="#" class="nav-link">TESTIMONIALS</a></div>
+      </nav>
+
+      <div class="header-actions">
+        <a href="tel:17606005110" class="btn-phone">
+          <span class="phone-label">have a question?</span>
+          <span class="phone-number">1 760.600.5110</span>
+        </a>
+        <a href="#" class="btn-clients">CLIENTS</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- OG NAVY PAGE TITLE BANNER -->
+  <section class="page-banner">
+    <svg class="banner-network" viewBox="0 0 1440 116" fill="none" aria-hidden="true">
+      <g class="net-drift">
+        <path d="M-40 90 Q 340 18 740 74 T 1490 36" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+        <path d="M190 -10 Q 310 65 215 130" stroke="rgba(255,255,255,0.11)" stroke-width="1.2" />
+        <path d="M1110 -10 Q 1030 62 1190 130" stroke="rgba(255,255,255,0.11)" stroke-width="1.2" />
+        <circle class="net-pulse" cx="256" cy="48" r="4.5" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" fill="#062958" />
+        <circle class="net-pulse" cx="1078" cy="54" r="5" stroke="rgba(255,255,255,0.35)" stroke-width="1.3" fill="#062958" />
+      </g>
+    </svg>
+    <h1 class="page-banner-title">HR AUDIT &amp; COMPLIANCE</h1>
+  </section>
+
+  <!-- SECTION 1: HERO (OG layout + 3-photo collage + circular icon CTA) -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="reveal is-visible">
+          <div class="orange-line"></div>
+          <span class="lead-in">know where you stand</span>
+          <h2 class="section-heading hero-title">PROTECT YOUR BUSINESS<br />BEFORE AN AUDIT DOES</h2>
+          <p class="hero-p">
+            We review your HR files, handbooks, payroll setup, and workplace practices from top to bottom. You get a clear, honest list of what is working and what puts your company at risk.
+          </p>
+          <p class="hero-p">
+            Whether you need a one-time compliance check or hands-on help fixing gaps across California and beyond, we give your team practical steps that actually stick.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="icon-cta open-modal-btn">
+              <span class="icon-cta-circle">
+                <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+                  <rect x="3" y="4.5" width="14" height="12.5" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M6.5 2.5V6M13.5 2.5V6M3 8.5H17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                </svg>
+              </span>
+              <span class="icon-cta-text">TALK TO US</span>
+            </button>
+            <a href="#what-we-review" class="btn-navy">EXPLORE 8 AUDIT AREAS</a>
+          </div>
+        </div>
+
+        <!-- OG 3-photo collage -->
+        <div class="hero-collage reveal is-visible" aria-label="Workplace consultation photos">
+          <div class="collage-navy-block" aria-hidden="true"></div>
+          <div class="collage-photo collage-left">
+            <img src="images/stats-workplace.jpg" alt="Operations manager reviewing workplace compliance checklist" />
+          </div>
+          <div class="collage-photo collage-top-right">
+            <img src="images/hero-audit.jpg" alt="HR consultants reviewing employee policies with client" />
+          </div>
+          <div class="collage-photo collage-bottom-right">
+            <img src="images/dark-meeting.jpg" alt="Leadership team discussing HR audit findings" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: DARK NAVY BAND — INTERACTIVE "WHAT WE REVIEW" (8 cards + live inspector) -->
+  <section class="review-band" id="what-we-review">
+    <img src="images/dark-meeting.jpg" alt="" class="band-bg-photo" />
+    <div class="band-overlay" aria-hidden="true"></div>
+    <svg class="banner-network" viewBox="0 0 1440 600" fill="none" aria-hidden="true">
+      <g class="net-drift">
+        <path d="M-30 110 Q 380 20 790 150 T 1480 80" stroke="rgba(255,255,255,0.11)" stroke-width="1.2" />
+        <path d="M-30 490 Q 430 360 910 490 T 1480 390" stroke="rgba(255,255,255,0.10)" stroke-width="1.2" />
+        <circle class="net-pulse" cx="310" cy="95" r="5" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" fill="#062958" />
+        <circle class="net-pulse" cx="1140" cy="435" r="5" stroke="rgba(255,255,255,0.28)" stroke-width="1.3" fill="#062958" />
+      </g>
+    </svg>
+
+    <div class="container">
+      <div class="review-layout">
+        <div class="review-left reveal">
+          <svg class="band-icon" viewBox="0 0 44 44" fill="none">
+            <rect x="9" y="6" width="26" height="32" rx="2.5" stroke="#FFFFFF" stroke-width="2" />
+            <path d="M16 15H28M16 22H28" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" />
+            <path d="M16 29L19.5 32.5L27 25" stroke="#E8702A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span class="lead-in on-dark">click any card to inspect</span>
+          <h2 class="section-heading on-dark">WHAT WE REVIEW</h2>
+          <p class="review-left-text">
+            We audit eight core areas of your employment records and daily operations. Select any card on the right to see what we check and flag priorities for your call.
+          </p>
+
+          <!-- Live Interactive Inspector Panel -->
+          <div class="inspector-box" id="inspectorBox">
+            <div class="inspector-kicker">Currently Inspecting</div>
+            <div class="inspector-title" id="inspectorTitle">New Hire &amp; Onboarding</div>
+            <ul class="inspector-list" id="inspectorList">
+              <li>Signed offer letters and at-will terms</li>
+              <li>Required federal &amp; state new hire notices</li>
+              <li>Background check consent and timing</li>
+              <li>Day-one checklists and emergency contacts</li>
+            </ul>
+            <button type="button" class="priority-btn" id="flagPriorityBtn">+ Flag This Area for Our Call</button>
+          </div>
+        </div>
+
+        <div class="review-cards-grid reveal" id="reviewCardsGrid">
+          <!-- 8 interactive cards -->
+          <button type="button" class="review-item is-selected" data-key="onboarding">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <circle cx="15" cy="11" r="4.5" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M6.5 28C6.5 23.3 10.3 19.5 15 19.5C19.7 19.5 23.5 23.3 23.5 28" stroke="#0A2F6B" stroke-width="1.7" stroke-linecap="round" />
+              <path d="M26 11V19M22 15H30" stroke="#E8702A" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="review-item-title">New Hire &amp; Onboarding <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Offer letters, background checks, and new hire packets.</div>
+            </div>
+          </button>
+
+          <button type="button" class="review-item" data-key="handbook">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <path d="M8 7.5C8 6.4 8.9 5.5 10 5.5H27V29.5H10C8.9 29.5 8 28.6 8 27.5V7.5Z" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M13 5.5V29.5" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M17 12H23M17 17H23M17 22H21" stroke="#E8702A" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="review-item-title">Employee Handbook &amp; SOP <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Current policies, legal updates, and signed receipts.</div>
+            </div>
+          </button>
+
+          <button type="button" class="review-item" data-key="payroll">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <rect x="6" y="8" width="24" height="20" rx="2" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M6 14.5H30" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M12 20.5H18M21.5 20.5H24.5" stroke="#E8702A" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="review-item-title">Payroll Administration <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Wage and hour setup, overtime math, and meal breaks.</div>
+            </div>
+          </button>
+
+          <button type="button" class="review-item" data-key="i9">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <rect x="8" y="5.5" width="20" height="25" rx="2" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M13 12.5H23M13 17.5H23" stroke="#0A2F6B" stroke-width="1.7" stroke-linecap="round" />
+              <path d="M13.5 23.5L16.5 26.5L22.5 20.5" stroke="#E8702A" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <div class="review-item-title">I-9 Forms Compliance <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Verification rules, binder storage, and re-verification dates.</div>
+            </div>
+          </button>
+
+          <button type="button" class="review-item" data-key="leaves">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <rect x="6" y="8.5" width="24" height="21" rx="2" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M12 5.5V11.5M24 5.5V11.5M6 15H30" stroke="#0A2F6B" stroke-width="1.7" stroke-linecap="round" />
+              <circle cx="18" cy="22" r="3" stroke="#E8702A" stroke-width="1.8" />
+            </svg>
+            <div>
+              <div class="review-item-title">Leaves of Absence &amp; Time Off <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Protected leave tracking, sick pay, and return records.</div>
+            </div>
+          </button>
+
+          <button type="button" class="review-item" data-key="relations">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <path d="M7 9.5H23V20.5H13.5L8.5 24.5V20.5H7V9.5Z" stroke="#0A2F6B" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M16 20.5V24.5H24.5L28.5 27.5V24.5H29.5V14.5H23" stroke="#E8702A" stroke-width="1.7" stroke-linejoin="round" />
+            </svg>
+            <div>
+              <div class="review-item-title">Employee Relations <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Coaching notes, written warnings, and termination files.</div>
+            </div>
+          </button>
+
+          <button type="button" class="review-item" data-key="training">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <path d="M18 7L5.5 13L18 19L30.5 13L18 7Z" stroke="#0A2F6B" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M10 15.5V23.5C10 25.5 13.6 27.5 18 27.5C22.4 27.5 26 25.5 26 23.5V15.5" stroke="#0A2F6B" stroke-width="1.7" />
+              <path d="M29.5 14V23" stroke="#E8702A" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="review-item-title">Mandated Training <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Harassment prevention courses and completion certificates.</div>
+            </div>
+          </button>
+
+          <button type="button" class="review-item" data-key="safety">
+            <svg class="review-item-icon" viewBox="0 0 36 36" fill="none">
+              <path d="M18 5.5L28 9.5V17.5C28 24 23.7 28.8 18 30.8C12.3 28.8 8 24 8 17.5V9.5L18 5.5Z" stroke="#0A2F6B" stroke-width="1.7" stroke-linejoin="round" />
+              <path d="M18 13V22M13.5 17.5H22.5" stroke="#E8702A" stroke-width="1.9" stroke-linecap="round" />
+            </svg>
+            <div>
+              <div class="review-item-title">Safety / OSHA / Workers' Comp <span class="flag-badge">PRIORITY</span></div>
+              <div class="review-item-desc">Injury logs, safety plans, posters, and claim records.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: PALE BLUE-GRAY BAND — INTERACTIVE "WHAT HAPPENS AFTER THE AUDIT" -->
+  <section class="after-band">
+    <div class="container">
+      <div class="after-layout">
+        <div class="after-left reveal">
+          <div class="orange-line"></div>
+          <span class="lead-in">from findings to action</span>
+          <h2 class="section-heading">WHAT HAPPENS AFTER THE AUDIT</h2>
+          <p class="after-left-desc">
+            A report alone does not fix risk. Click any of the five steps to see how we work side by side with your team after the review.
+          </p>
+
+          <div class="step-detail-card" id="stepDetailCard">
+            <div class="step-detail-tag" id="stepDetailTag">STEP 01 OF 05 — POLICY REMEDIATION</div>
+            <h3 class="step-detail-heading" id="stepDetailHeading">Update policies for legal compliance</h3>
+            <p class="step-detail-body" id="stepDetailBody">
+              We rewrite outdated handbook sections, meal and rest break language, and leave rules so your written policies match current state and federal law—and match how your team actually works.
+            </p>
+          </div>
+        </div>
+
+        <ul class="steps-interactive-list reveal" id="stepsList">
+          <li>
+            <button type="button" class="step-btn is-active" data-step="0">
+              <span class="step-btn-left">
+                <span class="step-num-pill">01</span>
+                <span class="step-btn-title">Update policies for legal compliance</span>
+              </span>
+              <span class="step-arrow">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" data-step="1">
+              <span class="step-btn-left">
+                <span class="step-num-pill">02</span>
+                <span class="step-btn-title">Correct critical errors like I-9 verification</span>
+              </span>
+              <span class="step-arrow">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" data-step="2">
+              <span class="step-btn-left">
+                <span class="step-num-pill">03</span>
+                <span class="step-btn-title">Make sure payroll follows wage and hour laws</span>
+              </span>
+              <span class="step-arrow">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" data-step="3">
+              <span class="step-btn-left">
+                <span class="step-num-pill">04</span>
+                <span class="step-btn-title">Put consistent procedures in place</span>
+              </span>
+              <span class="step-arrow">→</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" class="step-btn" data-step="4">
+              <span class="step-btn-left">
+                <span class="step-num-pill">05</span>
+                <span class="step-btn-title">Train and advise managers and supervisors</span>
+              </span>
+              <span class="step-arrow">→</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: WHITE BAND — INTERACTIVE HR RISK QUICK-CHECK -->
+  <section class="risk-band">
+    <div class="container">
+      <div class="risk-layout">
+        <div class="risk-left reveal">
+          <div class="orange-line"></div>
+          <span class="lead-in">30-second self-check</span>
+          <h2 class="section-heading">HOW AUDIT-READY IS YOUR TEAM?</h2>
+          <p class="risk-left-desc">
+            Check the items your business already has in place today to get an instant look at where gaps usually hide.
+          </p>
+
+          <div class="readiness-meter-card">
+            <div class="meter-top">
+              <span class="meter-label">Audit Readiness Score</span>
+              <span class="meter-score" id="meterScore">33%</span>
+            </div>
+            <div class="meter-track">
+              <div class="meter-fill" id="meterFill"></div>
+            </div>
+            <p class="meter-status" id="meterStatus">
+              High exposure in 4 areas. A targeted HR audit will catch missing paperwork before a claim or agency review.
+            </p>
+            <button type="button" class="btn-navy open-modal-btn">REVIEW MY GAPS WITH AN ADVISOR</button>
+          </div>
+        </div>
+
+        <div class="risk-toggles-grid reveal" id="riskToggles">
+          <button type="button" class="risk-toggle is-checked" data-checked="true">
+            <span class="toggle-box">✓</span>
+            <div>
+              <div class="toggle-title">Handbook updated this year</div>
+              <div class="toggle-sub">Includes current state leave, meal, and sick pay rules.</div>
+            </div>
+          </button>
+
+          <button type="button" class="risk-toggle is-checked" data-checked="true">
+            <span class="toggle-box">✓</span>
+            <div>
+              <div class="toggle-title">I-9 forms audited &amp; separated</div>
+              <div class="toggle-sub">Stored outside regular personnel folders with proper dates.</div>
+            </div>
+          </button>
+
+          <button type="button" class="risk-toggle" data-checked="false">
+            <span class="toggle-box"></span>
+            <div>
+              <div class="toggle-title">Overtime &amp; break math verified</div>
+              <div class="toggle-sub">Exempt classifications and bonus overtime rates checked.</div>
+            </div>
+          </button>
+
+          <button type="button" class="risk-toggle" data-checked="false">
+            <span class="toggle-box"></span>
+            <div>
+              <div class="toggle-title">Mandated training logged</div>
+              <div class="toggle-sub">Certificates on file for all staff and supervisors.</div>
+            </div>
+          </button>
+
+          <button type="button" class="risk-toggle" data-checked="false">
+            <span class="toggle-box"></span>
+            <div>
+              <div class="toggle-title">Discipline &amp; leave files complete</div>
+              <div class="toggle-sub">Consistent written warnings and medical leave tracking.</div>
+            </div>
+          </button>
+
+          <button type="button" class="risk-toggle" data-checked="false">
+            <span class="toggle-box"></span>
+            <div>
+              <div class="toggle-title">Safety &amp; OSHA logs current</div>
+              <div class="toggle-sub">Required workplace posters and injury logs posted on time.</div>
+            </div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: OG PALE BLUE-GRAY STATS & PACKAGE STRIP -->
+  <section class="stats-band">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stats-visual reveal" id="statsVisual">
+          <div class="stats-photo">
+            <img src="images/stats-workplace.jpg" alt="Operations leader with compliance clipboard" />
+          </div>
+          <div class="stat-box stat-offerings">
+            <div class="stat-num" data-target="100" data-suffix="+">100+</div>
+            <div class="stat-label">HR service offerings</div>
+          </div>
+          <div class="stat-box stat-clients">
+            <div class="stat-num" data-target="300" data-suffix="+">300+</div>
+            <div class="stat-label">happy clients</div>
+          </div>
+          <div class="stat-box stat-touchpoints">
+            <div class="stat-num" data-target="150" data-suffix="">150</div>
+            <div class="stat-label">audit touch points</div>
+          </div>
+        </div>
+
+        <div class="stats-copy reveal">
+          <div class="orange-line"></div>
+          <span class="lead-in">real experience across industries</span>
+          <h2 class="section-heading">PRACTICAL GUIDANCE FOR GROWING TEAMS</h2>
+          <p class="stats-copy-p">
+            Based in California and working with employers nationwide, we focus on plain answers and real fixes rather than thick reports that sit on a shelf.
+          </p>
+          <ul class="stats-checklist">
+            <li>Clear findings ranked by urgency</li>
+            <li>Hands-on I-9 and file cleanup</li>
+            <li>Payroll and exempt status check</li>
+            <li>Custom handbook and SOP updates</li>
+            <li>Direct senior HR advisor access</li>
+            <li>Supervisor coaching and training</li>
+          </ul>
+          <button type="button" class="btn-navy open-modal-btn">GET STARTED</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: CLOSING BAND & FOOTER (IDENTICAL TO OG) -->
+  <section class="closing-band">
+    <div class="closing-net-clip" aria-hidden="true">
+      <svg width="1440" height="260" viewBox="0 0 1440 260" fill="none">
+        <g class="net-drift">
+          <path d="M-30 180 Q 320 55 720 145 T 1470 75" stroke="rgba(255,255,255,0.13)" stroke-width="1.2" />
+          <path d="M180 -20 Q 310 130 160 280" stroke="rgba(255,255,255,0.11)" stroke-width="1.2" />
+          <path d="M1190 -20 Q 1080 130 1280 280" stroke="rgba(255,255,255,0.11)" stroke-width="1.2" />
+          <circle class="net-pulse" cx="242" cy="108" r="5" stroke="rgba(255,255,255,0.3)" stroke-width="1.3" fill="#062958" />
+          <circle class="net-pulse" cx="1152" cy="112" r="5" stroke="rgba(255,255,255,0.3)" stroke-width="1.3" fill="#062958" />
+        </g>
+      </svg>
+    </div>
+    <div class="container closing-content">
+      <span class="lead-in on-dark">take the guesswork out of compliance</span>
+      <h2 class="section-heading on-dark">LET'S TALK ABOUT YOUR HR RISK</h2>
+      <div class="closing-cta-wrap">
+        <button type="button" class="btn-white closing-cta-btn open-modal-btn">CONTACT US</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h3 class="footer-col-title">CONTACT INFO</h3>
+          <ul class="footer-list">
+            <li>
+              <svg class="footer-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M3 2.5H13C13.6 2.5 14 2.9 14 3.5V10.5C14 11.1 13.6 11.5 13 11.5H6L3 14V3.5C3 2.9 3.4 2.5 4 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg>
+              <span>Call Today for a Consultation</span>
+            </li>
+            <li>
+              <svg class="footer-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M4.2 2.5H6.6L7.7 5.5L6.1 6.7C6.9 8.3 8.2 9.6 9.8 10.4L11 8.8L14 9.9V12.3C14 13.1 13.3 13.7 12.5 13.6C7.3 13 3 8.7 2.4 3.5C2.3 2.7 2.9 2.5 4.2 2.5Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+              </svg>
+              <span>1 760.600.5110</span>
+            </li>
+            <li>
+              <svg class="footer-icon" viewBox="0 0 16 16" fill="none">
+                <rect x="2" y="3.5" width="12" height="9" rx="1.2" stroke="currentColor" stroke-width="1.3" />
+                <path d="M2.5 4.5L8 8.8L13.5 4.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>services@hrbyworkforce.com</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer-logo-wrap">
+          <svg width="160" height="72" viewBox="0 0 160 72" fill="none" aria-label="WC Workforce Consultants">
+            <text x="80" y="38" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="40" letter-spacing="-2.5" fill="#FFFFFF">WC</text>
+            <text x="80" y="55" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="13" letter-spacing="2.8" fill="#FFFFFF">WORKFORCE</text>
+            <text x="80" y="67" text-anchor="middle" font-family="Montserrat, Arial, sans-serif" font-weight="500" font-size="9" letter-spacing="2.8" fill="rgba(255,255,255,0.82)">CONSULTANTS</text>
+          </svg>
+        </div>
+
+        <div class="footer-location">
+          <h3 class="footer-col-title">LOCATION</h3>
+          <ul class="footer-list">
+            <li>
+              <svg class="footer-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M8 14C8 14 12.5 9.8 12.5 6.5C12.5 4 10.5 2 8 2C5.5 2 3.5 4 3.5 6.5C3.5 9.8 8 14 8 14Z" stroke="currentColor" stroke-width="1.3" />
+                <circle cx="8" cy="6.5" r="1.6" stroke="currentColor" stroke-width="1.3" />
+              </svg>
+              <span>
+                Workforce Consultants, LLC<br />
+                3760 Oceanside Way, Ste 501<br />
+                Oceanside, California 92056
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 Workforce Consultants. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <!-- CONSULTATION MODAL -->
+  <div class="modal-backdrop" id="consultModal" role="dialog" aria-modal="true" aria-labelledby="modalHeading">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div id="modalFormWrap">
+        <div class="orange-line"></div>
+        <h3 class="modal-title" id="modalHeading">Schedule Your HR Audit Review</h3>
+        <p class="modal-sub">Tell us a little about your team and we will follow up within one business day.</p>
+        <div class="modal-summary" id="modalSummary"></div>
+        <form id="consultForm">
+          <div class="modal-field">
+            <label for="cName">Your Name</label>
+            <input id="cName" type="text" required placeholder="Jane Smith" />
+          </div>
+          <div class="modal-field">
+            <label for="cCompany">Company &amp; Team Size</label>
+            <input id="cCompany" type="text" required placeholder="Acme Logistics — 45 employees" />
+          </div>
+          <div class="modal-field">
+            <label for="cEmail">Work Email or Phone</label>
+            <input id="cEmail" type="text" required placeholder="jane@company.com" />
+          </div>
+          <div class="modal-field">
+            <label for="cNotes">What would you like checked first?</label>
+            <textarea id="cNotes" rows="2" placeholder="I-9 files, handbook updates, payroll audit..."></textarea>
+          </div>
+          <button type="submit" class="btn-navy" style="width:100%;">REQUEST CONSULTATION</button>
+        </form>
+      </div>
+      <div class="modal-success" id="modalSuccess">
+        <div class="orange-line" style="margin: 0 auto 12px auto;"></div>
+        <h3 class="modal-title">Request Received</h3>
+        <p class="modal-sub">A senior HR consultant from Workforce Consultants will reach out shortly. You can also call us directly at <strong>1 760.600.5110</strong>.</p>
+        <button type="button" class="btn-navy" id="modalDoneBtn">BACK TO PAGE</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. Header scroll elevation & Services dropdown toggle
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      header.classList.toggle('scrolled', window.scrollY > 12);
+    });
+
+    const servicesNavItem = document.getElementById('servicesNavItem');
+    const servicesToggle = document.getElementById('servicesToggle');
+    let hoverTimer;
+    let lastEnterAt = 0;
+
+    servicesNavItem.addEventListener('mouseenter', () => {
+      clearTimeout(hoverTimer);
+      if (!servicesNavItem.classList.contains('is-open')) {
+        lastEnterAt = Date.now();
+      }
+      servicesNavItem.classList.add('is-open');
+      servicesToggle.setAttribute('aria-expanded', 'true');
+    });
+
+    servicesNavItem.addEventListener('mouseleave', () => {
+      hoverTimer = setTimeout(() => {
+        servicesNavItem.classList.remove('is-open');
+        servicesToggle.setAttribute('aria-expanded', 'false');
+      }, 150);
+    });
+
+    servicesToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (Date.now() - lastEnterAt < 450) {
+        servicesNavItem.classList.add('is-open');
+        servicesToggle.setAttribute('aria-expanded', 'true');
+        return;
+      }
+      const open = servicesNavItem.classList.toggle('is-open');
+      servicesToggle.setAttribute('aria-expanded', String(open));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!servicesNavItem.contains(e.target)) {
+        servicesNavItem.classList.remove('is-open');
+        servicesToggle.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    // 2. Interactive "What We Review" 8-Card Inspector + Priority Flagging
+    const auditAreas = {
+      onboarding: {
+        title: 'New Hire & Onboarding',
+        points: [
+          'Signed offer letters and at-will terms',
+          'Required federal & state new hire notices',
+          'Background check consent and timing',
+          'Day-one checklists and emergency contacts'
+        ]
+      },
+      handbook: {
+        title: 'Employee Handbook & SOP',
+        points: [
+          'Current California and federal policy language',
+          'Meal, rest, and overtime rules clearly stated',
+          'Signed employee acknowledgment receipts',
+          'Written standard operating procedures for managers'
+        ]
+      },
+      payroll: {
+        title: 'Payroll Administration',
+        points: [
+          'Exempt vs. non-exempt job classifications',
+          'Overtime, double-time, and bonus rate math',
+          'Timekeeping records and meal break premiums',
+          'Required itemized pay stub details'
+        ]
+      },
+      i9: {
+        title: 'I-9 Forms Compliance',
+        points: [
+          'Section 1 & Section 2 completion deadlines',
+          'Acceptable ID list and authorized signatures',
+          'Separate confidential I-9 storage binder',
+          'Re-verification reminders and purge rules'
+        ]
+      },
+      leaves: {
+        title: 'Leaves of Absence & Time Off',
+        points: [
+          'Paid sick leave accrual and carryover tracking',
+          'FMLA, CFRA, and pregnancy disability notices',
+          'Interactive process notes for accommodations',
+          'Return-to-work and fitness-for-duty records'
+        ]
+      },
+      relations: {
+        title: 'Employee Relations',
+        points: [
+          'Consistent coaching and written warning forms',
+          'Prompt, documented workplace investigations',
+          'Final paycheck timing at termination',
+          'Separation notices and exit checklists'
+        ]
+      },
+      training: {
+        title: 'Mandated Training',
+        points: [
+          'Required 1-hour staff & 2-hour supervisor courses',
+          '6-month new hire and 2-year renewal tracking',
+          'Industry-specific safety or food-handling logs',
+          'Signed attendance and completion certificates'
+        ]
+      },
+      safety: {
+        title: "Safety / OSHA / Workers' Comp",
+        points: [
+          'Written Injury & Illness Prevention Program (IIPP)',
+          'OSHA 300/300A annual logs and posting dates',
+          'Up-to-date federal and state labor posters',
+          'Workers’ comp claim files and return-to-work plans'
+        ]
+      }
+    };
+
+    const reviewCards = document.querySelectorAll('.review-item');
+    const inspectorTitle = document.getElementById('inspectorTitle');
+    const inspectorList = document.getElementById('inspectorList');
+    const flagBtn = document.getElementById('flagPriorityBtn');
+    let activeKey = 'onboarding';
+    const flaggedAreas = new Set();
+
+    function updateInspector(key) {
+      activeKey = key;
+      const data = auditAreas[key];
+      inspectorTitle.textContent = data.title;
+      inspectorList.innerHTML = data.points.map(p => `<li>${p}</li>`).join('');
+      reviewCards.forEach(c => c.classList.toggle('is-selected', c.dataset.key === key));
+      const isFlagged = flaggedAreas.has(key);
+      flagBtn.classList.toggle('is-flagged', isFlagged);
+      flagBtn.textContent = isFlagged ? '✓ Flagged as Priority' : '+ Flag This Area for Our Call';
+    }
+
+    reviewCards.forEach(card => {
+      card.addEventListener('click', () => updateInspector(card.dataset.key));
+    });
+
+    flagBtn.addEventListener('click', () => {
+      if (flaggedAreas.has(activeKey)) {
+        flaggedAreas.delete(activeKey);
+      } else {
+        flaggedAreas.add(activeKey);
+      }
+      document.querySelector(`.review-item[data-key="${activeKey}"]`).classList.toggle('is-flagged', flaggedAreas.has(activeKey));
+      updateInspector(activeKey);
+    });
+
+    // 3. Interactive "What Happens After the Audit" 5-Step Walkthrough
+    const stepData = [
+      {
+        tag: 'STEP 01 OF 05 — POLICY REMEDIATION',
+        heading: 'Update policies for legal compliance',
+        body: 'We rewrite outdated handbook sections, meal and rest break language, and leave rules so your written policies match current state and federal law—and match how your team actually works.'
+      },
+      {
+        tag: 'STEP 02 OF 05 — CRITICAL ERROR CLEANUP',
+        heading: 'Correct critical errors like I-9 verification',
+        body: 'We guide your team through lawful I-9 corrections, separate medical and confidential files from personnel folders, and close high-penalty paperwork gaps immediately.'
+      },
+      {
+        tag: 'STEP 03 OF 05 — WAGE & HOUR ALIGNMENT',
+        heading: 'Make sure payroll follows wage and hour laws',
+        body: 'We audit pay codes, overtime formulas, exempt vs. non-exempt roles, and timekeeping rules so every paycheck and pay stub holds up under scrutiny.'
+      },
+      {
+        tag: 'STEP 04 OF 05 — REPEATABLE SYSTEMS',
+        heading: 'Put consistent procedures in place',
+        body: 'We replace guesswork with simple templates and checklists for hiring, leave requests, performance reviews, and terminations so every location follows the same playbook.'
+      },
+      {
+        tag: 'STEP 05 OF 05 — LEADERSHIP COACHING',
+        heading: 'Train and advise managers and supervisors',
+        body: 'We train your managers on handling day-to-day issues fairly, documenting concerns properly, and knowing when to call HR before a small issue becomes a claim.'
+      }
+    ];
+
+    const stepBtns = document.querySelectorAll('.step-btn');
+    const stepDetailTag = document.getElementById('stepDetailTag');
+    const stepDetailHeading = document.getElementById('stepDetailHeading');
+    const stepDetailBody = document.getElementById('stepDetailBody');
+
+    stepBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.dataset.step);
+        stepBtns.forEach(b => b.classList.remove('is-active'));
+        btn.classList.add('is-active');
+        stepDetailTag.textContent = stepData[idx].tag;
+        stepDetailHeading.textContent = stepData[idx].heading;
+        stepDetailBody.textContent = stepData[idx].body;
+      });
+    });
+
+    // 4. Interactive HR Risk Quick-Check Meter
+    const riskToggles = document.querySelectorAll('.risk-toggle');
+    const meterScore = document.getElementById('meterScore');
+    const meterFill = document.getElementById('meterFill');
+    const meterStatus = document.getElementById('meterStatus');
+
+    function recalcMeter() {
+      const total = riskToggles.length;
+      const checked = document.querySelectorAll('.risk-toggle.is-checked').length;
+      const pct = Math.round((checked / total) * 100);
+      meterScore.textContent = `${pct}%`;
+      meterFill.style.width = `${Math.max(pct, 6)}%`;
+
+      const missing = total - checked;
+      if (pct >= 83) {
+        meterFill.style.background = '#0A2F6B';
+        meterStatus.textContent = missing === 0
+          ? 'Strong foundation. A quick annual audit keeps your files and policies ahead of new laws.'
+          : `Strong base with ${missing} area left to verify. Let us double-check your records for full peace of mind.`;
+      } else if (pct >= 50) {
+        meterFill.style.background = '#5B87B5';
+        meterStatus.textContent = `Moderate exposure across ${missing} areas. Fixing these gaps now prevents costly wage or leave disputes.`;
+      } else {
+        meterFill.style.background = '#E8702A';
+        meterStatus.textContent = `High exposure in ${missing} areas. A targeted HR audit will catch missing paperwork before an agency review.`;
+      }
+    }
+
+    riskToggles.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const isChecked = btn.classList.toggle('is-checked');
+        btn.querySelector('.toggle-box').textContent = isChecked ? '✓' : '';
+        recalcMeter();
+      });
+    });
+
+    // 5. Scroll Reveal + Animated Stat Counters
+    const revealEls = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    revealEls.forEach(el => observer.observe(el));
+
+    let statsAnimated = false;
+    const statsVisual = document.getElementById('statsVisual');
+    const statsObs = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !statsAnimated) {
+        statsAnimated = true;
+        document.querySelectorAll('.stat-num[data-target]').forEach(el => {
+          const target = Number(el.dataset.target);
+          const suffix = el.dataset.suffix || '';
+          const start = performance.now();
+          const duration = 900;
+          function tick(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = Math.round(target * eased) + suffix;
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+      }
+    }, { threshold: 0.35 });
+    statsObs.observe(statsVisual);
+
+    // 6. Consultation Modal
+    const modal = document.getElementById('consultModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalDoneBtn = document.getElementById('modalDoneBtn');
+    const modalSummary = document.getElementById('modalSummary');
+    const consultForm = document.getElementById('consultForm');
+    const modalFormWrap = document.getElementById('modalFormWrap');
+    const modalSuccess = document.getElementById('modalSuccess');
+
+    function openModal() {
+      modalFormWrap.style.display = 'block';
+      modalSuccess.style.display = 'none';
+      const flaggedNames = Array.from(flaggedAreas).map(k => auditAreas[k].title);
+      if (flaggedNames.length > 0) {
+        modalSummary.style.display = 'block';
+        modalSummary.innerHTML = `<strong>Priority areas selected:</strong> ${flaggedNames.join(', ')} (Readiness: ${meterScore.textContent})`;
+      } else {
+        modalSummary.style.display = 'block';
+        modalSummary.innerHTML = `<strong>Quick-check readiness score:</strong> ${meterScore.textContent}`;
+      }
+      modal.classList.add('is-open');
+    }
+
+    function closeModal() {
+      modal.classList.remove('is-open');
+    }
+
+    document.querySelectorAll('.open-modal-btn').forEach(b => b.addEventListener('click', openModal));
+    modalClose.addEventListener('click', closeModal);
+    modalDoneBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+
+    consultForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      modalFormWrap.style.display = 'none';
+      modalSuccess.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
